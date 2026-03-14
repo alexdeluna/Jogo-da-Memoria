@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emoji Memory Game</title>
+    <link rel="stylesheet" href="style.css">
+	<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#6366f1">
+
+</head>
+<body>
+    <div class="app-container">
+        <h1>🧠 Jogo da Memória</h1>
+
+        <!-- Tela Inicial de Configuração -->
+        <div id="setup-screen">
+            <div class="config-group">
+                <label>Tempo para memorizar:</label>
+                <select id="tempo-memorizacao">
+                    <option value="1">1 Segundo (Hard)</option>
+                    <option value="5">5 Segundos (Médio)</option>
+                    <option value="10" selected>10 Segundos (Fácil)</option>
+                </select>
+            </div>
+
+            <div class="config-group">
+                <label>Máximo de Tentativas:</label>
+                <input type="number" id="max-tentativas" value="15" min="5">
+            </div>
+			
+			<div class="config-group">
+<label>Modo de jogo:</label>
+<select id="modo-jogo">
+<option value="180">Fácil (3 minutos)</option>
+<option value="120">Normal (2 minutos)</option>
+<option value="60">Hard (1 minuto)</option>
+<option value="0">Sem tempo</option>
+</select>
+</div>
+
+
+            <button onclick="iniciarJogo()" class="btn-start">COMEÇAR PARTIDA</button>
+        </div>
+
+        <!-- Tela de Jogo -->
+        <div id="game-screen" class="hidden">
+            <div class="status-bar">
+                <span>Tentativas: <b id="tentativas-atual">0</b> / <b id="tentativas-limite">0</b></span>
+                <span id="timer-display"></span>
+            </div>
+            <div id="tabuleiro" class="grid-20"></div>
+            <button onclick="resetar()" class="btn-clear">Desistir</button>
+        </div>
+    </div>
+    <script src="game.js"></script>
+	<script>
+if ("serviceWorker" in navigator) {
+navigator.serviceWorker.register("sw.js")
+}
+</script>
+
+</body>
+</html>
